@@ -70,7 +70,7 @@ def main():
         Image.fromarray(video.render(args.frame)).save(folder / "frame.png")
         print("Saved: frame.png")
         return
-    Image.fromarray(art.sepia).save(poster, quality=92, subsampling=0, dpi=(300, 300))
+    Image.fromarray(art.colour).save(poster, quality=92, subsampling=0, dpi=(300, 300))
     print(f"Picture saved: {poster.name} ({art.count:,} \u201cI love you\u201ds)")
     name = "preview.mp4" if args.preview else (
         "love_trend.mp4" if own else f"{photo.stem}_love.mp4")

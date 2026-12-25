@@ -24,7 +24,7 @@ class Video:
         self.config, self.portrait = config, portrait
         self.languages = len(words)
         self.field = WordField(words)
-        self.sepia = self.pyramid(portrait.sepia)
+        self.sepia = self.pyramid(portrait.colour)    # main picture: true colours
         self.colour = self.pyramid(portrait.colour)
         self.keys, self.stops = self.story()
         self.labels = self.choose_labels()
@@ -272,7 +272,7 @@ class Video:
             art = self.colour_touch(art, t)
         small = cv2.resize(art, (W // 4, AH // 4), interpolation=cv2.INTER_AREA)
         bloom = cv2.resize(cv2.GaussianBlur(small, (0, 0), 4), (W, AH))
-        art = cv2.add(art, cv2.convertScaleAbs(bloom, alpha=0.16))
+        art = cv2.add(art, cv2.convertScaleAbs(bloom, alpha=0.3))
         art = (art * self.ramp + np.float32(BG) * (1 - self.ramp)).astype(np.uint8)
         art = self.caption(art, t)
         top = Image.fromarray(art)

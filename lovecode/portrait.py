@@ -149,11 +149,14 @@ class Portrait:
         light = np.clip(light * keep * (1 + 0.1 * glow), 0, 255).astype(np.uint8)
 
         # the same number of text rows across every face, whatever the photo
-        self.pitch = int(np.clip(round(fw / 52), 13, 30))
+        self.pitch = int(np.clip(round(fw / 84), 9, 20))
         page, self.rows, self.count = word_rows(words, self.pitch, round(self.pitch * 1.28))
-        text = page.astype(np.float32) / 255
-        floor = 0.46 + 0.22 * glow        # how much shows between the letters
-        strength = floor + text * (1.34 - floor)
+        # the picture is made only of letters: almost nothing shows between them
+        bold = cv2.dilate(page, cv2.getStructuringElement(cv2.MORPH_CROSS, (3, 3)))
+        page = cv2.addWeighted(page, 0.5, bold, 0.5, 0)      # a little bolder, still readable
+        text = np.clip(page.astype(np.float32) / 255 * 1.25, 0, 1)
+        floor = 0.04
+        strength = floor + text * (1.7 + 0.2 * glow - floor)
         del glow, edge
 
         self.sepia = np.empty_like(master)
