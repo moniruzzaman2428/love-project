@@ -1,0 +1,10 @@
+{
+  "photo": "photo.jpg",
+  "music": "music.m4a",
+  "captions": [["before 2026 ends,", "I made this"], "one love, every language", "until it became me"],
+  "headline": ["I wrote “I love you” in {n} languages", "and it turned into me"],
+  "file_name": "for-you.ts",
+  "photo_name": "myPhoto",
+  "send": "send(myLove)",
+  "footer": "made by me"
+}
